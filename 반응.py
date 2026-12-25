@@ -21,6 +21,8 @@ def measure(text):
         "반문": sum(s.rstrip().endswith("?") and not re.search(REQ, s.rstrip()) for s in sents),
         "군말": len(re.findall(FILL, text)),
         "첫문장": len(sents[0]) if sents else 0,
+        "문장수": len(sents),
+        "글자수": len(text.replace(" ", "")),
     }
 
 
@@ -38,7 +40,7 @@ for line in " ".join(sys.argv[1:]).splitlines():
 
 for code, first, total, text, m in rows:
     t = f" | 첫 입력 {first}초" if first is not None else ""
-    print(f"{code or '-'}{t} | 첫 문장 {m['첫문장']}자 | 놀람 {'○' if m['놀람'] else '-'} | 반문 {m['반문']} | 군말 {m['군말']} | {text[:40]}")
+    print(f"{code or '-'}{t} | {m['문장수']}문장 {m['글자수']}자 | 첫 문장 {m['첫문장']}자 | 놀람 {'○' if m['놀람'] else '-'} | 반문 {m['반문']} | 군말 {m['군말']} | {text[:40]}")
 
 by = defaultdict(list)
 for r in rows:
