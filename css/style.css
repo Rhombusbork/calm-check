@@ -1,0 +1,50 @@
+/* 골격은 퀴즈 앱(study-quiz)에서 가져옴: 상대 단위 + max-width, 고정 픽셀 폭 없음 */
+* { box-sizing: border-box; }
+:root {
+  --bg: #f6f6f4; --card: #fff; --line: #d9d9d4; --text: #1d1d1b; --muted: #5f5f5a;
+  --accent: #2f5d50; --accent-soft: #e4eeea; --warn: #8a4b12;
+}
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55; }
+#app { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.4rem; margin: 0 0 .4rem; }
+h2 { font-size: 1rem; margin: 1.6rem 0 .5rem; color: var(--muted); font-weight: 600; }
+p { margin: .4rem 0; }
+.muted { color: var(--muted); font-size: .92rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { padding: .55rem 1rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--card); }
+.btn:hover { border-color: #9a9a94; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+
+/* 홈: 검사 목록 */
+.list { list-style: none; margin: 0; padding: 0; }
+.card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: .55rem; padding: .8rem 1rem; margin-bottom: .5rem; }
+.card:hover { border-color: #9a9a94; }
+.card .title { font-weight: 600; }
+.card .status { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.card .status.done { color: var(--accent); }
+
+/* 풀이 화면 */
+.progress { height: .35rem; background: var(--line); border-radius: 1rem; overflow: hidden; margin: .6rem 0 1.4rem; }
+.progress > div { height: 100%; background: var(--accent); }
+.item { font-size: 1.2rem; font-weight: 500; background: var(--card); border: 1px solid var(--line);
+  border-radius: .6rem; padding: 1.2rem 1.1rem; margin: 0 0 1rem; }
+.prompt { font-weight: 600; margin: 0 0 .5rem; }
+.scale { display: grid; gap: .45rem; }
+.scale button { display: flex; gap: .8rem; align-items: center; text-align: left; padding: .7rem .9rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: .5rem; }
+.scale button b { display: inline-block; min-width: 1.4rem; text-align: center; }
+.scale button:hover, .scale button.on { border-color: var(--accent); background: var(--accent-soft); }
+.tags { margin: 0 0 .9rem; }
+.tags .muted { flex-basis: 100%; }
+.tags button { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--card); }
+.tags button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+textarea { width: 100%; font: inherit; font-size: 1.05rem; padding: .8rem; border: 1px solid #a9a9a3;
+  border-radius: .5rem; background: #fff; resize: vertical; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.copybox { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; min-height: 8rem; }
+.notice { color: var(--warn); }
