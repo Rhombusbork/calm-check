@@ -62,9 +62,11 @@ def score(ans):
     # 앱에서 복사한 두 줄("1회차: …", "2회차: …")을 같이 붙여 넣는다. 라벨 뒤만 읽는다.
     m1 = re.search(r"1회차\s*:(.*?)(?=2회차\s*:|$)", ans, re.S)
     m2 = re.search(r"2회차\s*:(.*)", ans, re.S)
-    if not (m1 and m2):
-        sys.exit("'1회차:'와 '2회차:' 두 줄이 다 있어야 한다")
-    s_all, w_all = parse(m1.group(1), True), parse(m2.group(1), False)
+    if not m1:
+        sys.exit("'1회차:' 줄이 있어야 한다")
+    s_all = parse(m1.group(1), True)
+    # 2회차 전이면 첫 마디는 0으로 두고 흔들림만 본다
+    w_all = parse(m2.group(1), False) if m2 else {k: [("0", "")] * len(v) for k, v in s_all.items()}
     res, hot, emo = {}, [], Counter()
     for cat, items in Q.items():
         k = cat[0]; s = s_all.get(k, []); w = w_all.get(k, [])
